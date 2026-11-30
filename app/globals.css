@@ -76,7 +76,7 @@
 
 @theme inline {
   --font-sans: 'Playfair Display', 'Georgia', serif;
-  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, monospace;
   --font-body: 'Inter', 'Geist', sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);

@@ -1,27 +1,22 @@
 'use client'
 
-import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { Users, MessageSquare, TrendingUp, ArrowRight } from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
-import type { Inquiry } from '@/lib/data'
+import { useInquiries } from '@/lib/store'
 
 export default function AdminDashboard() {
-  const [inquiries, setInquiries] = useState<Inquiry[]>([])
-
-  useEffect(() => {
-    const storedInquiries = JSON.parse(localStorage.getItem('inquiries') || '[]')
-    setInquiries(storedInquiries)
-  }, [])
+  const storedInquiries = useInquiries()
+  const inquiries = [...storedInquiries].sort(
+    (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+  )
 
   const totalInquiries = inquiries.length
   const contactedCount = inquiries.filter((i) => i.contacted).length
   const pendingCount = totalInquiries - contactedCount
 
-  const recentInquiries = inquiries
-    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
-    .slice(0, 5)
+  const recentInquiries = inquiries.slice(0, 5)
 
   const stats = [
     {

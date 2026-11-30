@@ -15,6 +15,7 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { services } from '@/lib/data'
+import { readInquiries, saveInquiries } from '@/lib/store'
 
 export default function ContactPage() {
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -34,14 +35,16 @@ export default function ContactPage() {
     }
 
     // Store in localStorage for demo (in production, this would go to an API)
-    const existingInquiries = JSON.parse(localStorage.getItem('inquiries') || '[]')
     const newInquiry = {
       id: Date.now().toString(),
-      ...data,
+      name: data.name as string,
+      phone: data.phone as string,
+      service: data.service as string,
+      message: data.message as string,
       createdAt: new Date().toISOString(),
       contacted: false,
     }
-    localStorage.setItem('inquiries', JSON.stringify([...existingInquiries, newInquiry]))
+    saveInquiries([...readInquiries(), newInquiry])
 
     // Simulate API call
     await new Promise((resolve) => setTimeout(resolve, 1000))
@@ -194,7 +197,7 @@ export default function ContactPage() {
                       href="mailto:garimastudiodev@gmail.com"
                       className="text-muted-foreground hover:text-primary transition-colors"
                     >
-                      garima.studio.dev@gmail.com
+                      garimastudiodev@gmail.com
                     </a>
                   </div>
                 </div>

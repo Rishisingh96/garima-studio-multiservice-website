@@ -37,7 +37,12 @@ export function Header() {
       <nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
           <Link href="/" className="flex items-center gap-2">
-            <span className="font-sans text-xl font-bold tracking-tight text-primary">
+            <span
+              className={cn(
+                'font-sans text-xl font-bold tracking-tight transition-colors',
+                isScrolled ? 'text-primary' : 'text-background'
+              )}
+            >
               GarimaStudio
             </span>
           </Link>
@@ -48,7 +53,12 @@ export function Header() {
               <Link
                 key={item.name}
                 href={item.href}
-                className="text-sm font-medium text-foreground/80 transition-colors hover:text-primary"
+                className={cn(
+                  'text-sm font-medium transition-colors',
+                  isScrolled
+                    ? 'text-foreground/80 hover:text-primary'
+                    : 'text-background/80 hover:text-background'
+                )}
               >
                 {item.name}
               </Link>
@@ -65,16 +75,16 @@ export function Header() {
             aria-label="Toggle menu"
           >
             {isOpen ? (
-              <X className="h-6 w-6 text-foreground" />
+              <X className={cn('h-6 w-6 transition-colors', isScrolled ? 'text-foreground' : 'text-background')} />
             ) : (
-              <Menu className="h-6 w-6 text-foreground" />
+              <Menu className={cn('h-6 w-6 transition-colors', isScrolled ? 'text-foreground' : 'text-background')} />
             )}
           </button>
         </div>
 
         {/* Mobile Navigation */}
         {isOpen && (
-          <div className="md:hidden">
+          <div className="md:hidden rounded-b-xl border-b border-border bg-background/95 shadow-lg backdrop-blur-sm">
             <div className="space-y-1 pb-4 pt-2">
               {navigation.map((item) => (
                 <Link

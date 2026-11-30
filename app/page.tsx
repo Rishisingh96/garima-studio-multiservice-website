@@ -39,18 +39,21 @@ export default function HomePage() {
             className="object-cover"
             priority
           />
-          <div className="absolute inset-0 bg-foreground/60" />
+          <div className="absolute inset-0 bg-gradient-to-b from-foreground/70 via-foreground/50 to-foreground/70" />
         </div>
         
         <div className="relative z-10 mx-auto max-w-7xl px-4 py-32 text-center sm:px-6 lg:px-8">
-          <h1 className="font-sans text-4xl font-bold tracking-tight text-background sm:text-5xl md:text-6xl lg:text-7xl">
+          <p className="animate-in fade-in slide-in-from-bottom-4 fill-mode-backwards text-sm font-medium uppercase tracking-[0.3em] text-accent duration-700">
+            Photography &middot; Videography &middot; Events
+          </p>
+          <h1 className="font-sans mt-4 animate-in fade-in slide-in-from-bottom-4 fill-mode-backwards text-4xl font-bold tracking-tight text-background delay-150 duration-700 sm:text-5xl md:text-6xl lg:text-7xl">
             <span className="block">GarimaStudio</span>
             <span className="block text-accent">Multiservice</span>
           </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg text-background/90 sm:text-xl md:text-2xl">
+          <p className="mx-auto mt-6 max-w-2xl animate-in fade-in slide-in-from-bottom-4 fill-mode-backwards text-lg text-background/90 delay-300 duration-700 sm:text-xl md:text-2xl">
             Capture your moments, create your memories
           </p>
-          <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
+          <div className="mt-10 flex animate-in fade-in slide-in-from-bottom-4 fill-mode-backwards flex-col items-center gap-4 delay-500 duration-700 sm:flex-row sm:justify-center">
             <Button asChild size="lg" className="text-base">
               <Link href="/services">
                 View Services

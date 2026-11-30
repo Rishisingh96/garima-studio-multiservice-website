@@ -1,11 +1,12 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { LayoutDashboard, Users, LogOut, Menu, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+import { useAdminLoggedIn, setAdminLoggedIn } from '@/lib/store'
 
 const navigation = [
   { name: 'Dashboard', href: '/admin', icon: LayoutDashboard },
@@ -17,25 +18,17 @@ export default function AdminLayout({
 }: {
   children: React.ReactNode
 }) {
-  const [isLoggedIn, setIsLoggedIn] = useState(false)
+  const isLoggedIn = useAdminLoggedIn()
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const pathname = usePathname()
 
-  useEffect(() => {
-    const loggedIn = localStorage.getItem('adminLoggedIn')
-    if (loggedIn === 'true') {
-      setIsLoggedIn(true)
-    }
-  }, [])
-
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault()
     // Simple password check (in production, use proper authentication)
     if (password === 'admin123') {
-      setIsLoggedIn(true)
-      localStorage.setItem('adminLoggedIn', 'true')
+      setAdminLoggedIn(true)
       setError('')
     } else {
       setError('Invalid password')
@@ -43,8 +36,7 @@ export default function AdminLayout({
   }
 
   const handleLogout = () => {
-    setIsLoggedIn(false)
-    localStorage.removeItem('adminLoggedIn')
+    setAdminLoggedIn(false)
   }
 
   if (!isLoggedIn) {

@@ -1,6 +1,5 @@
 'use client'
 
-import { useState, useEffect } from 'react'
 import { Check, Trash2, Phone, MessageCircle, Calendar } from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
@@ -15,30 +14,23 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog'
-import type { Inquiry } from '@/lib/data'
+import { useInquiries, saveInquiries } from '@/lib/store'
 
 export default function LeadsPage() {
-  const [inquiries, setInquiries] = useState<Inquiry[]>([])
-
-  useEffect(() => {
-    const storedInquiries = JSON.parse(localStorage.getItem('inquiries') || '[]')
-    setInquiries(storedInquiries.sort(
-      (a: Inquiry, b: Inquiry) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
-    ))
-  }, [])
+  const storedInquiries = useInquiries()
+  const inquiries = [...storedInquiries].sort(
+    (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+  )
 
   const handleMarkContacted = (id: string) => {
     const updated = inquiries.map((inquiry) =>
       inquiry.id === id ? { ...inquiry, contacted: !inquiry.contacted } : inquiry
     )
-    setInquiries(updated)
-    localStorage.setItem('inquiries', JSON.stringify(updated))
+    saveInquiries(updated)
   }
 
   const handleDelete = (id: string) => {
-    const updated = inquiries.filter((inquiry) => inquiry.id !== id)
-    setInquiries(updated)
-    localStorage.setItem('inquiries', JSON.stringify(updated))
+    saveInquiries(inquiries.filter((inquiry) => inquiry.id !== id))
   }
 
   const formatDate = (dateString: string) => {

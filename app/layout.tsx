@@ -55,7 +55,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${playfair.variable} ${inter.variable}`}>
-      <body className="font-sans antialiased">
+      <body className="font-body antialiased">
         <Header />
         <main>{children}</main>
         <Footer />
