@@ -41,11 +41,14 @@ export default function AdminLayout({
 
   if (!isLoggedIn) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-secondary pt-16">
-        <div className="w-full max-w-md p-8 bg-card rounded-lg shadow-lg">
-          <h1 className="font-sans text-2xl font-bold text-center text-foreground mb-6">
-            Admin Login
+      <div className="min-h-screen flex items-center justify-center bg-secondary px-4">
+        <div className="w-full max-w-md p-8 bg-card rounded-lg border border-border shadow-lg">
+          <h1 className="font-serif text-3xl font-semibold text-center text-foreground mb-2">
+            Garima Studio Admin
           </h1>
+          <p className="text-center text-xs text-muted-foreground mb-6">
+            Sign in to view and manage customer enquiries
+          </p>
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
               <label htmlFor="password" className="block text-sm font-medium text-foreground mb-1">
@@ -76,9 +79,12 @@ export default function AdminLayout({
   }
 
   return (
-    <div className="min-h-screen bg-secondary pt-16">
+    <div className="min-h-screen bg-secondary">
       {/* Mobile sidebar toggle */}
-      <div className="lg:hidden fixed top-16 left-0 right-0 z-40 bg-card border-b px-4 py-2">
+      <div className="lg:hidden sticky top-0 z-40 flex items-center justify-between bg-card border-b px-4 py-3">
+        <span className="font-serif text-lg font-semibold text-foreground">
+          Garima Studio Admin
+        </span>
         <button
           onClick={() => setSidebarOpen(!sidebarOpen)}
           className="p-2 text-foreground"
@@ -91,15 +97,21 @@ export default function AdminLayout({
       {/* Sidebar */}
       <aside
         className={cn(
-          'fixed left-0 top-16 z-30 h-[calc(100vh-4rem)] w-64 bg-card border-r transform transition-transform lg:translate-x-0',
+          'fixed left-0 top-0 z-30 h-screen w-64 bg-card border-r transform transition-transform lg:translate-x-0',
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         )}
       >
         <div className="flex flex-col h-full">
-          <div className="p-4 border-b">
-            <h2 className="font-sans text-lg font-bold text-foreground">
+          <div className="p-5 border-b">
+            <h2 className="font-serif text-xl font-semibold text-foreground">
               Admin Panel
             </h2>
+            <Link
+              href="/"
+              className="mt-1 inline-block text-xs text-primary hover:underline"
+            >
+              &larr; Back to Website
+            </Link>
           </div>
 
           <nav className="flex-1 p-4 space-y-1">
@@ -143,7 +155,7 @@ export default function AdminLayout({
       )}
 
       {/* Main content */}
-      <main className="lg:pl-64 pt-12 lg:pt-0">
+      <main className="lg:pl-64">
         <div className="p-6">{children}</div>
       </main>
     </div>
