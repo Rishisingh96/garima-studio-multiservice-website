@@ -1,35 +1,40 @@
-# garima-studio-multiservice-website
+<h1 align="center">🎬 Garima Studio: Multiservice Website</h1>
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [v0](https://v0.app).
+<p align="center"><b>A modern Next.js business website with services, portfolio, enquiry form and admin lead view.</b></p>
 
-## Built with v0
+<p align="center">
+![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+</p>
 
-This repository is linked to a [v0](https://v0.app) project. You can continue developing by visiting the link below -- start new chats to make changes, and v0 will push commits directly to this repo. Every merge to `main` will automatically deploy.
+---
 
-[Continue working on v0 →](https://v0.app/chat/projects/prj_YZ5vUtjXyLN6ZBR1LFM9mYLbggST)
+## 📌 Overview
 
-## Getting Started
+A business website for a multiservice studio: Photography, Videography & Events, Digital Invitations, Advertising & Printing, plus Website, Software and App Development. Each service has its own page with sub-services, workflow, pricing packages and FAQs. A portfolio page showcases projects such as StudioNest, SkillBridge LMS, Bazaaro and Smart CCTV AI. Visitors send enquiries, and an admin area lists the leads.
 
-First, run the development server:
+## ✨ Features
+
+- Home, About, Services, Portfolio and Contact pages
+- Dynamic service pages (`/services/[id]`) with packages, workflow steps and FAQs
+- Enquiry form and admin leads page (`/admin/leads`)
+- WhatsApp chat button, theme toggle, reveal animations
+- SEO: `sitemap.ts`, `robots.ts`
+- Built with Next.js, React 19, Tailwind CSS 4 and shadcn/ui
+
+## 🚀 Getting Started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
 ```
+Open http://localhost:3000
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 👨‍💻 Author
 
-## Learn More
-
-To learn more, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-- [v0 Documentation](https://v0.app/docs) - learn about v0 and how to use it.
-
-<a href="https://v0.app/chat/api/kiro/clone/Rishisingh96/garima-studio-multiservice-website" alt="Open in Kiro"><img src="https://pdgvvgmkdvyeydso.public.blob.vercel-storage.com/open%20in%20kiro.svg?sanitize=true" /></a>
+**Rishi Singh** · Full Stack Developer with AI
+[GitHub](https://github.com/Rishisingh96) · [LinkedIn](https://www.linkedin.com/in/rishi-singh-in) · [Portfolio](https://rishi-singh-portfolio.vercel.app)
